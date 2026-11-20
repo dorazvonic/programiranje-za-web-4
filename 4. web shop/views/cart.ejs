@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('./shared/head.ejs') %>
+<body>
+    <%- include('./shared/header.ejs') %>
+    <p>cart page</p>
+    <main>
+                    <section>
+                        <div class="container">
+                            <table class="app-table">
+                                <thead>
+                                    <tr>
+                                        <th>Id</th>
+                                        <th>Name</th>
+                                        <th>Price</th>
+                                        <th>Quantity</th>
+                                        <th>Total</th>
+                                        <th>Total Amount</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <% for (let index = 0; index < locals.cart.orderItems.length; index++) {
+                                        const orderItem = locals.cart.orderItems[index]  %>
+                                        <tr>
+                                             <td><%= orderItem.id %></td>
+
+                                             <td><%= orderItem.name %></td>
+                                            
+                                             <td><%= orderItem.price %></td>
+                                                    
+                                             <td><%= orderItem.quantity %></td>
+
+                                             <td><%= orderItem.total %> €</td>
+
+                                             <td><%= orderItem.totalAll %> €</td>
+                                        </tr>
+
+                                  <%  } %>
+                                        
+                                </tbody>
+                            </table>
+                            <p>Total amount: <%= locals.cart.orderTotalAmount  %> €</p>
+                        </div>
+                    </section>
+                </main>
+    <%- include('./shared/footer.ejs') %>
+</body>
+</html>

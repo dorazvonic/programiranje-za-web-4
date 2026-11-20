@@ -5,6 +5,7 @@ import { router as indexRouter } from "./routes/indexRoute.js";
 import { router as productRouter } from "./routes/productRoute.js";
 import { router as blogRouter} from "./routes/blogRoute.js";
 import { router as aboutRouter} from "./routes/aboutRoute.js";
+import { router as cartRouter} from "./routes/cartRoute.js";
 import cookieParser from "cookie-parser";
 import { v4 as uuidv4 } from 'uuid';
 
@@ -77,3 +78,4 @@ app.use("/", indexRouter);
 app.use("/product", productRouter);
 app.use("/blog", blogRouter);
 app.use("/about", aboutRouter);
+app.use("/cart", cartRouter);
