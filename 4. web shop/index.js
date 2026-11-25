@@ -40,7 +40,7 @@ app.use(express.urlencoded({ extended: true}))
 app.use(cookieParser())
 
 app.use((req, res, next) => {
-  let sesionId = req.cookies.sesionId
+  let sesionId = req.cookies.sessionId
   if(!sesionId) {
       sesionId = uuidv4();
       res.cookie("sessionId", sesionId, {
