@@ -1,30 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+<% locals.pageStyles.push("/styles/pages/cart.css") %>
 <%- include('./shared/head.ejs') %>
-<body>
-<%- include('./shared/header.ejs') %>
-<table class="app-table">
-<thead>
-    <tr>
-        <th>Name</th>
-        <th>Price</th>
-        <th>Quantity</th>
-        <th>Total</th>
-    </tr>
-</thead>
-<tbody>
-    <% locals.cart.cartItems.forEach(cartitem => { %>
-            <tr>
-            <td> <%= cartitem.name %> </td>
-            <td> <%= cartitem.price %> </td>
-            <td> <%= cartitem.quantity %> </td>
-            <td> <%= cartitem.total %> € </td>
-            </tr>
-        
-        <% }) %>
-</tbody>
-</table>
 
-<%- include('./shared/footer.ejs') %>
-</body>
+    <body>
+        <%- include('./shared/header.ejs') %>
+            <section>
+                <div class="container-div">
+                    <h1>Your cart</h1>
+                    <% locals.cart.cartItems.forEach(cartitem=> { %>
+                                <div class="cart-item-div">
+                                    <span>
+                                        <%= cartitem.name %>
+                                    </span>
+                                    <span>
+                                        <%= cartitem.price %> €
+                                    </span>
+                                    <span>
+                                        Quantity:<%= cartitem.quantity %>
+                                    </span>
+                                    <span>
+                                       Total:<%= cartitem.total %> €
+                                    </span>
+                                    <button>Delate</button>
+                                </div>
+
+                                <% }) %>
+                </div>
+            </section>
+
+
+            <%- include('./shared/footer.ejs') %>
+    </body>
+
 </html>

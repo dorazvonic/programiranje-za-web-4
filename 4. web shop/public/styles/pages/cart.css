@@ -1,0 +1,8 @@
+.cart-item-div {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr max-content;
+    padding: 20px 24px;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+    border-radius: 20px;
+}
