@@ -6,12 +6,21 @@
     --color4: #111813;
     --color5:#9b9b9b;
     --color6: #d6d5d5;
+    --color7: #ff0e0e;
+    --color7-hover: #fa3737;
     --main-font: "sans-serif"
 }
 
 body {
     background-color: var(--color3);
     font-family: var(--main-font);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
 }
 
 .page-link {
@@ -57,4 +66,43 @@ body {
 
 .app-table tbody tr td {
   padding: 13px 18px;
+}
+
+.app-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  background-color:  #be3279;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.app-button:hover {
+  background-color:  #be3279;
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
+}
+
+.app-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.2);
+}
+
+.delete-button {
+  background-color: var(--color7);
+
+}
+
+.delete-button:hover {
+  background-color: var(--color7-hover);
+
 }

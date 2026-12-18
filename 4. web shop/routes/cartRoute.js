@@ -21,6 +21,7 @@ router.get("/", async (req, res) => {
   for (let index = 0; index < cartItemsDbResult.length; index++) {
     const cartDbItem = cartItemsDbResult[index];
     const cartItem = {
+      id: cartDbItem.id,
       name: cartDbItem.name,
       price: Number(cartDbItem.price),
       quantity: Number(cartDbItem.quantity),
@@ -35,3 +36,14 @@ router.get("/", async (req, res) => {
 router.get("/", (req, res) => {
   res.render("cart");
 });
+
+router.post("/delete", async (req, res) => {
+  const cartItemId = req.body.cartItemId
+  const cartItemDeleteQuery = `
+    delete from cart_item
+    where id = ${cartItemId}
+  `;
+  const [deleteItemDbResult] = await dbConnection.query(cartItemDeleteQuery)
+
+  res.redirect(`/cart`)
+})

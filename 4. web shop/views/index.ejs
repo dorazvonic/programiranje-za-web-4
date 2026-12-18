@@ -4,6 +4,7 @@
 <%- include('./shared/head.ejs') %>
     <body>
         <%- include('./shared/header.ejs') %>
+        <div class="main-content">
             <main>
                 <section>
                     <% if(locals.products.length===0) {%>
@@ -60,6 +61,8 @@
                         </div>
                 </section>
             </main>
+        </div>
+            
             <%- include('./shared/footer.ejs') %>
     </body>
 
